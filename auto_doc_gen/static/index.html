@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auto Document Generator</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- 헤더 영역 -->
+        <header class="app-header">
+            <div class="logo">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M14 2H6C4.89543 2 4 2.89543 4 4V20C4 21.1046 4.89543 22 6 22H18C19.1046 22 20 21.1046 20 20V8L14 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M14 2V8H20" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M16 13H8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M16 17H8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M10 9H8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <h1>AutoDoc Gen</h1>
+            </div>
+            <p class="subtitle">마커 기반 오피스 문서 자동 생성기</p>
+        </header>
+
+        <!-- 메인 콘텐츠 영역 -->
+        <main class="main-content">
+            <!-- Step 1: 파일 업로드 -->
+            <section id="step1" class="step-section active">
+                <div class="step-header">
+                    <span class="step-number">1</span>
+                    <h2>템플릿 업로드</h2>
+                </div>
+                <div class="upload-area" id="drop-zone">
+                    <input type="file" id="template-file" accept=".docx, .xlsx, .hwpx" hidden>
+                    <div class="upload-icon">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                            <polyline points="17 8 12 3 7 8"/>
+                            <line x1="12" y1="3" x2="12" y2="15"/>
+                        </svg>
+                    </div>
+                    <p class="upload-text">여기로 파일을 드래그하거나 <span>클릭하여 업로드</span> 하세요.</p>
+                    <p class="upload-hint">지원 형식: .docx, .xlsx, .hwpx</p>
+                </div>
+            </section>
+
+            <!-- Step 2: 동적 입력 폼 (업로드 후 나타남) -->
+            <section id="step2" class="step-section hidden fade-in">
+                <div class="step-header">
+                    <span class="step-number">2</span>
+                    <h2>데이터 입력</h2>
+                </div>
+                <div class="form-container">
+                    <p class="form-instruction">템플릿에서 찾은 <span class="highlight" id="marker-count">0</span>개의 마커에 들어갈 내용을 입력해주세요.</p>
+                    <form id="dynamic-form">
+                        <div id="form-fields" class="form-grid">
+                            <!-- JS로 폼 필드가 자동 생성되는 영역 -->
+                        </div>
+                        <div class="action-buttons">
+                            <button type="button" class="btn btn-secondary" id="btn-reset">다시 시도</button>
+                            <button type="submit" class="btn btn-primary" id="btn-generate">
+                                <span>문서 생성 병합</span>
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M5 12h14M12 5l7 7-7 7"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+        </main>
+        
+        <!-- 로딩 오버레이 -->
+        <div id="loading" class="loading-overlay hidden">
+            <div class="spinner"></div>
+            <p id="loading-text">템플릿을 분석 중입니다...</p>
+        </div>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
